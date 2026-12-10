@@ -31,7 +31,7 @@ class AuthorMongoDao(BaseMongoDao, AuthorDAO):
             {"$limit": limit}
         ]
         collection = await self.get_collection_async()
-        cursor = collection.aggregate(query)
+        cursor = await collection.aggregate(query)
         documents = await cursor.to_list(length=limit)
         return [self.from_bson(document) for document in documents]
 
@@ -77,7 +77,7 @@ class AuthorMongoDao(BaseMongoDao, AuthorDAO):
             },
         ]
         collection = await self.get_collection_async()
-        cursor = collection.aggregate(query)
+        cursor = await collection.aggregate(query)
         documents = await cursor.to_list(length=limit)
         return [self.from_bson(document) for document in documents]
 

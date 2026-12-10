@@ -2,7 +2,6 @@ from typing import Dict, List, Type
 import bson
 from abc import abstractmethod
 from pydantic import BaseModel
-from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorCollection
 from core.exceptions import DocumentNotFound
 from connection_manager.mongo_connection_manager import MongoConnectionManager
 
@@ -52,5 +51,5 @@ class BaseMongoDao:
         pass
 
     async def get_count_documents(self, clause: Dict) -> int:
-        result = await self.collection.find(clause).count()
-        return result
+        collection = await self.get_collection_async()
+        return await collection.count_documents(clause)

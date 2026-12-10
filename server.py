@@ -12,7 +12,7 @@ class LibraryApp(Flask):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        flask_cors.CORS(self)
+        flask_cors.CORS(self, allow_private_network=False)
         self.wiring = Wiring(env)
 
     def check_session(self):

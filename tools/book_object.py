@@ -48,7 +48,7 @@ class FBBookFile:
             dt = Image.open(obj_file).convert('RGB')
         except OSError:
             return None
-        dt.thumbnail(th_size, Image.ANTIALIAS)
+        dt.thumbnail(th_size, Image.Resampling.LANCZOS)
         output = BytesIO()
         dt.save(output, format='JPEG', quality=100, optimize=True, progressive=True)
         return output.getvalue()

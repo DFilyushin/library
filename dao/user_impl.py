@@ -58,7 +58,7 @@ class MongoUserDAO(UserDAO):
         return self.from_bson(one_user)
 
     def get_count_users(self):
-        return self.collection.find({}).count()
+        return self.collection.count_documents({})
 
     def delete(self, login:str)->bool:
         return self.collection.delete_one({'login': login})

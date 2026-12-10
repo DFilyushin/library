@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.wsgi import WSGIMiddleware
@@ -12,9 +14,8 @@ def legacy_application(environ, start_response):
 
 class Application(FastAPI):
     def __init__(self):
-        super().__init__(title='Library API')
+        super().__init__(title='Library API', lifespan=self.lifespan)
         self.state.author_connection = None
-        self.add_event_handler('shutdown', self.close_author_connection)
         self.add_middleware(
             CORSMiddleware, allow_origins=['*'], allow_methods=['*'], allow_headers=['*']
         )
@@ -24,8 +25,12 @@ class Application(FastAPI):
         self.include_router(author_router)
         self.mount('/', WSGIMiddleware(legacy_application))
 
-    async def close_author_connection(self):
-        connection = self.state.author_connection
-        if connection is not None:
-            await connection.run_shutdown()
-            self.state.author_connection = None
+    @asynccontextmanager
+    async def lifespan(self, app: FastAPI):
+        try:
+            yield
+        finally:
+            connection = app.state.author_connection
+            if connection is not None:
+                await connection.run_shutdown()
+                app.state.author_connection = None

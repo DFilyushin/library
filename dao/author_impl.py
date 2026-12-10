@@ -137,5 +137,4 @@ class MongoAuthorDAO(AuthorDAO):
             yield document
 
     def get_count_authors(self):
-        result = self.collection.find({}).count()
-        return result
+        return self.collection.count_documents({})

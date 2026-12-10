@@ -189,8 +189,7 @@ class MongoBookDAO(BookDAO):
         yield from self.search_book(genre=genre)
 
     def get_count_books(self):
-        result = self.collection.find({'deleted': False}).count()
-        return result
+        return self.collection.count_documents({'deleted': False})
 
     def get_genres_by_author(self, id: str):
         obj_author = bson.ObjectId(id)

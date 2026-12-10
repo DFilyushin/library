@@ -64,7 +64,11 @@ def download_book(bookid):
     dataset = app.wiring.book_dao.get_by_id(bookid)
     if not dataset:
         return abort(404)
-    simple_filename = '{}_{}'.format(dataset.authors[0]['last_name'], dataset.name)
+    simple_filename = dataset.name or dataset.filename
+    if dataset.authors:
+        last_name = dataset.authors[0].get('last_name')
+        if last_name:
+            simple_filename = '{}_{}'.format(last_name, simple_filename)
     output_file = '{}.{}'.format(translit_it(simple_filename[:250]), file_type)
     full_path_to_file = app.wiring.book_store.extract_book(int(dataset.filename), file_type == 'zip')
     if not full_path_to_file:
@@ -73,7 +77,7 @@ def download_book(bookid):
     return send_file(
         full_path_to_file,
         mimetype='application/octet-stream',
-        attachment_filename=output_file,
+        download_name=output_file,
         as_attachment=True)
 
 
@@ -106,7 +110,7 @@ def download_books(booksids: str):
             stat_it(app.wiring, 'bd', item, session.login)
         return send_file(zip_file,
                          mimetype='application/zip',
-                         attachment_filename='books.zip',
+                         download_name='books.zip',
                          as_attachment=True)
 
 

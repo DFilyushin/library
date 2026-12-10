@@ -18,13 +18,13 @@ AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;LANG;LIBRATE;KEYWOR
 
 # Requirements #
 
-* MongoDB
+* MongoDB 4.4 or later.
 
 * Redis
 
-* Python 3.6.1 or later. Use Python 3.8 for the pinned dependencies.
+* Python 3.11 or later.
 
-* Flask 1.1.2 and FastAPI 0.63.0.
+* Flask, FastAPI and Gunicorn. See `requirements.txt` for the pinned versions.
 
 * NodeJs 10 supported.
 
@@ -32,7 +32,7 @@ AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;LANG;LIBRATE;KEYWOR
 
 # Install back-end #
 
-1. create virtualenv 
+1. create a virtual environment with Python 3.11 or later. Recreate an existing environment if it uses an older Python.
 
 2. pip install -r requirements.txt
 

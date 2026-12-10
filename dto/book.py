@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional, Union
 
-from pydantic import BaseModel, Field, StrictInt, StrictStr, validator
+from pydantic import BaseModel, Field, StrictInt, StrictStr, field_validator
 
 
 class Book(BaseModel):
@@ -11,7 +11,7 @@ class Book(BaseModel):
     series: Optional[str] = ''
     sernum: Optional[Union[StrictInt, StrictStr]] = ''
     filename: Optional[str] = ''
-    deleted: Optional[Union[bool, str]] = None
+    deleted: Optional[Union[bool, str]] = Field(default=None, union_mode='left_to_right')
     lang: Optional[str] = ''
     keywords: List[str] = Field(default_factory=list)
     added: Optional[str] = ''
@@ -24,6 +24,7 @@ class Book(BaseModel):
     height: Optional[Union[StrictInt, StrictStr]] = ''
     width: Optional[Union[StrictInt, StrictStr]] = ''
 
-    @validator('authors', 'keywords', 'genres', pre=True)
+    @field_validator('authors', 'keywords', 'genres', mode='before')
+    @classmethod
     def normalize_empty_list(cls, value):
         return [] if value is None or value == '' else value

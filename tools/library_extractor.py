@@ -3,7 +3,6 @@ import zipfile
 from datetime import datetime
 from wiring import Wiring
 from tools.book_object import FBBookFile
-from dao.interfaces.book import BookNotFound
 from time import time
 
 
@@ -58,23 +57,16 @@ class ZipArchiveProcessor(object):
         self.book_object.load_from_stream(book_object)
 
         if self.book_object.has_pub_info:
-            try:
-                book = self.wiring.book_dao.get_book_by_filename(book_num)
-            except BookNotFound:
+            publication = {
+                'isbn': self.book_object.isbn,
+                'publisher': self.book_object.publisher,
+                'year': self.book_object.year,
+                'city': self.book_object.city,
+                'pub_name': self.book_object.name,
+                'annotation': self.book_object.annotation,
+            }
+            if not self.wiring.book_ext_dao.update_publication_info(book_num, publication):
                 return None
-            if not book:
-                return None
-
-            book.isbn = self.book_object.isbn
-            book.publisher = self.book_object.publisher
-            book.year = self.book_object.year
-            book.city = self.book_object.city
-            book.pub_name = self.book_object.name
-            book.annotation = self.book_object.annotation
-            try:
-                self.wiring.book_dao.update(book)
-            except Exception as e:
-                print('Update book {} error {}'.format(book_name, str(e)))
 
         if os.path.exists(output_file):
             return None

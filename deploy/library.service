@@ -10,7 +10,7 @@ User=www-data
 Group=www-data
 WorkingDirectory=/var/www/library
 Environment="FLASK_ENV=prod"
-ExecStart=/var/www/library/venv/bin/gunicorn --workers 5 --bind unix:/var/www/library/library.sock server:app
+ExecStart=/var/www/library/venv/bin/gunicorn --no-control-socket --workers 5 --bind unix:/var/www/library/library.sock server:app
 
 [Install]
 WantedBy=multi-user.target

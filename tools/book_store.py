@@ -51,7 +51,7 @@ class BookStore:
         imgByteArr = BytesIO()
         obj_file = BytesIO(image)
         dt = Image.open(obj_file)
-        dt.thumbnail(self.size, Image.ANTIALIAS)
+        dt.thumbnail(self.size, Image.Resampling.LANCZOS)
         dt.save(imgByteArr, format='PNG')
         return imgByteArr.getvalue(), dt.height, dt.width
 
