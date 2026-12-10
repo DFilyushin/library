@@ -4,7 +4,7 @@ from datetime import datetime
 from dto.statistic import Stat
 
 
-class StatDAO(object, metaclass=abc.ABCMeta):
+class StatDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, stat: Stat) -> Stat:

@@ -3,7 +3,7 @@ from typing import Iterable
 from dto.book import Book
 
 
-class BookDAO(object, metaclass=abc.ABCMeta):
+class BookDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, card: Book) -> Book: pass

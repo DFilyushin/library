@@ -4,9 +4,9 @@ import base64
 from PIL import Image, ImageFile
 
 RE_BINARY = [
-            r'<binary\s+content-type=\"([^\"]+)\"\s+id=\"{}\"[^>]*>([.\s\S]*)</binary>',
-            r'<binary\s+id=\"{}\"\s+content-type=\"([^\"]+)\">([^\"]*)</binary>'
-        ]
+    r'<binary\s+content-type=\"([^\"]+)\"\s+id=\"{}\"[^>]*>([.\s\S]*)</binary>',
+    r'<binary\s+id=\"{}\"\s+content-type=\"([^\"]+)\">([^\"]*)</binary>'
+]
 RE_PUBLISH_INFO = r'<publish-info>([.\s\S]*)<\/publish-info>'
 RE_COVER = r"<coverpage>\s*(.*?)\s*</coverpage>"
 RE_ANNOTATION = r'<annotation>([\s\S]*)</annotation>'
@@ -19,13 +19,14 @@ RE_FIELDS = {
     'publisher': r'<publisher>([\s\S]*)</publisher>'}
 
 
-class FBBookFile(object):
+class FBBookFile:
     """
     Fb book class
     for extract base fields about book, cover as png-image
 
     Mem_object is bytes of file in archive
     """
+
     def __init__(self):
         ImageFile.LOAD_TRUNCATED_IMAGES = True
         self.raw = None
@@ -41,7 +42,7 @@ class FBBookFile(object):
         self._encode_raw_file()
 
     @staticmethod
-    def _resize_image(image: bytes, th_size)->bytes:
+    def _resize_image(image: bytes, th_size) -> bytes:
         obj_file = BytesIO(image)
         try:
             dt = Image.open(obj_file).convert('RGB')
@@ -86,7 +87,7 @@ class FBBookFile(object):
         return value
 
     @property
-    def annotation(self)->str:
+    def annotation(self) -> str:
         result = ''
         if not self.xml:
             return None
@@ -96,39 +97,39 @@ class FBBookFile(object):
         return result
 
     @property
-    def year(self)->str:
+    def year(self) -> str:
         return self._extract_field('year')
 
     @property
-    def city(self)->str:
+    def city(self) -> str:
         return self._extract_field('city')
 
     @property
-    def publisher(self)->str:
+    def publisher(self) -> str:
         return self._extract_field('publisher')
 
     @property
-    def content(self)->str:
+    def content(self) -> str:
         if not self.xml:
             return None
         return self.xml
 
     @property
-    def name(self)->str:
+    def name(self) -> str:
         return self._extract_field('name')
 
     @property
-    def isbn(self)-> str:
+    def isbn(self) -> str:
         return self._extract_field('isbn')
 
     @property
-    def has_pub_info(self)->bool:
+    def has_pub_info(self) -> bool:
         if self.not_found_pub_info:
             return False
         self._encode_pub_info()
         return not (self.pub_info is None)
 
-    def get_cover(self, thumbnail_size:list)->bytes:
+    def get_cover(self, thumbnail_size: list) -> bytes:
         if not self.xml:
             return None
         find = re.findall(RE_COVER, self.xml)

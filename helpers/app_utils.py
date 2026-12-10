@@ -1,7 +1,8 @@
+from typing import Dict, List
 from datetime import datetime, timedelta
 
 
-def exp_dict(item):
+def exp_dict(item: Dict) -> Dict:
     # Explore dict for convert to json
     out = dict()
     for key, value in item.items():
@@ -14,7 +15,7 @@ def exp_dict(item):
     return out
 
 
-def row2dict(row, view_list: list = None):
+def row2dict(row, view_list: list = None) -> Dict:
     # Object to dict
     d = dict()
     for column in row.__dict__:
@@ -44,7 +45,7 @@ def row2dict(row, view_list: list = None):
     return d
 
 
-def dataset2dict(dataset, view_list: list = None):
+def dataset2dict(dataset, view_list: list = None) -> List[Dict]:
     # Dataset to list of dict
     result = []
     for row in dataset:
@@ -52,7 +53,7 @@ def dataset2dict(dataset, view_list: list = None):
     return result
 
 
-def get_periods():
+def get_periods() -> List[Dict]:
     # Create list of periods for all, one day, week, month
     now = datetime.now()
     result = list()

@@ -1,17 +1,31 @@
 from fastapi import FastAPI
-from handlers.book_handler import router as book_router
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.wsgi import WSGIMiddleware
 from handlers.author_handler import router as author_router
-from handlers.genre_handler import router as genre_handler
-from handlers.user_handler import router as user_handler
+
+
+def legacy_application(environ, start_response):
+    from server import app
+
+    return app(environ, start_response)
 
 
 class Application(FastAPI):
     def __init__(self):
-        super().__init__(title='My API')
+        super().__init__(title='Library API')
+        self.state.author_connection = None
+        self.add_event_handler('shutdown', self.close_author_connection)
+        self.add_middleware(
+            CORSMiddleware, allow_origins=['*'], allow_methods=['*'], allow_headers=['*']
+        )
         self.init_routes()
 
     def init_routes(self):
-        self.include_router(book_router)
         self.include_router(author_router)
-        self.include_router(genre_handler)
-        self.include_router(user_handler)
+        self.mount('/', WSGIMiddleware(legacy_application))
+
+    async def close_author_connection(self):
+        connection = self.state.author_connection
+        if connection is not None:
+            await connection.run_shutdown()
+            self.state.author_connection = None

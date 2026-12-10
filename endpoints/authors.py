@@ -1,10 +1,9 @@
 import json
 from flask import request
-from flask import jsonify
 from flask import abort
 from flask import Blueprint
 from flask import current_app as app
-from app_utils import row2dict
+from helpers.app_utils import row2dict
 from dao.interfaces.author import AuthorNotFound
 
 

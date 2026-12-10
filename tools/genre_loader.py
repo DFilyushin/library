@@ -6,7 +6,7 @@ from dto.genre import Genre
 import xml.etree.ElementTree as ET
 
 
-class GenreLoader(object):
+class GenreLoader:
     def __init__(self, wiring: Wiring):
         self.wiring = wiring
         self.genres = dict()

@@ -1,17 +1,13 @@
-class Author(object):
+from typing import Optional
+from pydantic import BaseModel
 
-    def __init__(self,
-                 id: str = None,
-                 first_name: str = None,
-                 last_name: str = None,
-                 middle_name: str = None
-                 ):
-        self.id = id
-        self.first_name = first_name
-        self.last_name = last_name
-        self.middle_name = middle_name
+
+class Author(BaseModel):
+    id: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    middle_name: Optional[str] = None
 
     @property
     def name(self):
-        result = '{} {} {}'.format(self.last_name, self.first_name, self.middle_name)
-        return result
+        return '{} {} {}'.format(self.last_name, self.first_name, self.middle_name)

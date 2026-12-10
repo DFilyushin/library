@@ -2,7 +2,7 @@ import abc
 from dto.session import Session
 
 
-class SessionDAO(object, metaclass=abc.ABCMeta):
+class SessionDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, login: str, ip: str, ) -> Session:

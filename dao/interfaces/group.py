@@ -1,10 +1,10 @@
 import abc
 from typing import Iterable
-from storage.user import User
 from dto.group import Group
+from dto.user import User
 
 
-class GroupDAO(object, metaclass=abc.ABCMeta):
+class GroupDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, group: Group) -> Group:

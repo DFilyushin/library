@@ -1,0 +1,4 @@
+
+
+class DocumentNotFound(Exception):
+    pass

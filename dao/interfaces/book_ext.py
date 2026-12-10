@@ -1,5 +1,5 @@
 import abc
-from storage.book import BookDAO
+from dao.interfaces.book import BookDAO
 from dto.ext_book import ExtBook
 
 

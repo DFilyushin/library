@@ -2,7 +2,7 @@ import abc
 from dto.version import LibraryVersion
 
 
-class LibraryVersionDAO(object, metaclass=abc.ABCMeta):
+class LibraryVersionDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, version: LibraryVersion) -> LibraryVersion:

@@ -3,7 +3,7 @@ from typing import Iterable
 from dto.language import Language
 
 
-class LanguageDAO(object, metaclass=abc.ABCMeta):
+class LanguageDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, language: Language) -> Language:

@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 library="/var/www/library"
 service="library.service"
 frontend="/var/www/library/web"
@@ -8,11 +10,11 @@ venv="/var/www/library/venv/bin/python"
 
 git pull origin
 
-rsync --exclude '*_settings.py'  ./*.py ${library}
-rsync ./storage/*.py ${library}/storage/
-rsync ./tools/*.py ${library}/tools/
-rsync ./endpoints/*.py ${library}/endpoints/
-rsync ./models/*.py ${library}/models/
+"${venv}" -m pip install -r requirements.txt
+rsync --exclude '*_settings.py' ./*.py "${library}/"
+rsync -r --exclude '__pycache__/' --exclude '*.pyc' \
+    ./connection_manager ./containers ./core ./dao ./dto \
+    ./endpoints ./handlers ./helpers ./tools "${library}/"
 
 chown -R ${webuser}:${webuser} ${library}/
 
@@ -31,6 +33,7 @@ ${venv} /var/www/library/cache_reload.py
 
 
 # restart service & check state
-systemctl restart ${service}
-systemctl -q is-active ${service}  && echo "Library Running" || echo "Service is not running"
+systemctl restart "${service}"
+systemctl -q is-active "${service}"
+echo "Library Running"
 

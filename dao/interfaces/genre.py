@@ -3,7 +3,7 @@ from typing import Iterable
 from dto.genre import Genre
 
 
-class GenreDAO(object, metaclass=abc.ABCMeta):
+class GenreDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, genre: Genre) -> Genre:

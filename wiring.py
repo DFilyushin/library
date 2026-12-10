@@ -1,35 +1,25 @@
-import os
 import redis
 from pymongo import MongoClient
-from pymongo.database import Database
-import dev_settings
-import prod_settings
-import test_settings
-from storage.book_impl import MongoBookDAO
-from storage.author_impl import MongoAuthorDAO
-from storage.genre_impl import MongoGenreDAO
-from storage.version_impl import MongoVersionDAO
-from storage.language_impl import MongoLanguageDAO
+from settings import get_legacy_settings
+from dao.book_impl import MongoBookDAO
+from dao.author_impl import MongoAuthorDAO
+from dao.genre_impl import MongoGenreDAO
+from dao.version_impl import MongoVersionDAO
+from dao.language_impl import MongoLanguageDAO
 from tools.book_store import BookStore
-from storage.stat_impl import MongoStatDAO
-from storage.user_impl import MongoUserDAO
-from storage.group_impl import MongoGroupDAO
+from dao.stat_impl import MongoStatDAO
+from dao.user_impl import MongoUserDAO
+from dao.group_impl import MongoGroupDAO
 from api_cache import AppCache
-from storage.session_impl import RedisSessionDAO
-from storage.starred_book_impl import MongoStarredBook
-from storage.book_ext_impl import MongoExtBookDAO
+from dao.session_impl import RedisSessionDAO
+from dao.starred_book_impl import MongoStarredBook
+from dao.book_ext_impl import MongoExtBookDAO
 
 
 class Wiring(object):
 
     def __init__(self, env=None):
-        if env is None:
-            env = os.environ.get("FLASK_ENV", "dev")
-        self.settings = {
-            "dev": dev_settings,
-            "prod": prod_settings,
-            'test': test_settings
-        }[env]
+        self.settings = get_legacy_settings(env)
 
         self.cache_db = AppCache(
             self.settings.REDIS_HOST,

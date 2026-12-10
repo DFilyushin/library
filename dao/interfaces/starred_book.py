@@ -3,7 +3,7 @@ from typing import Iterable
 from dto.starred_book import StarredBook
 
 
-class StarredBookDAO(object, metaclass=abc.ABCMeta):
+class StarredBookDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, star: StarredBook) -> StarredBook:

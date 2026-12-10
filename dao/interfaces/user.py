@@ -3,7 +3,7 @@ from typing import Iterable
 from dto.user import User
 
 
-class UserDAO(object, metaclass=abc.ABCMeta):
+class UserDAO(metaclass=abc.ABCMeta):
 
     @abc.abstractmethod
     def create(self, user: User) -> User:
