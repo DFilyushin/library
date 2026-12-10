@@ -26,9 +26,9 @@ AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;LANG;LIBRATE;KEYWOR
 
 * Flask, FastAPI and Gunicorn. See `requirements.txt` for the pinned versions.
 
-* NodeJs 10 supported.
+* Node.js 22.12 or later.
 
-* Yarn 1.15
+* Yarn Classic 1.22.22.
 
 # Install back-end #
 
@@ -55,6 +55,7 @@ overrides through the environment or a root `.env` file.
 
 1. cd web
 
-2. yarn install
+2. yarn install --frozen-lockfile
 
-3. yarn build
+3. Run `yarn start` for local development or `yarn build` for deployment.
+   The production build is written to `web/build`.

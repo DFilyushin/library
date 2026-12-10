@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
 
 import {
-    Collapse, Divider, IconButton, List, ListItem, ListItemText, Theme, withStyles
-} from '@material-ui/core';
-import CircularProgress from '@material-ui/core/CircularProgress';
-import ExpandLess from '@material-ui/icons/ExpandLess';
-import ExpandMore from '@material-ui/icons/ExpandMore';
+    CircularProgress, Collapse, Divider, IconButton, List, ListItem, ListItemButton, ListItemText
+} from '@mui/material';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 
 import Endpoints from '../utils/Endpoints';
 import Genre from '../models/Genre';
@@ -16,21 +16,10 @@ interface State {
     expanded: string;
 }
 
-const styles = (theme: Theme) => ({
-    root: {
-      width: '100%',
-      maxWidth: 360,
-      backgroundColor: theme.palette.background.paper,
-    },
-    progress: {
-        margin: theme.spacing(2),
-    },
-});
-
-class Genres extends Component<any, State> {
+class Genres extends Component<object, State> {
     private static GenresData: Genre[] = [];
 
-    constructor(props: any) {
+    constructor(props: object) {
         super(props);
         this.state = {
             loading: false,
@@ -85,50 +74,53 @@ class Genres extends Component<any, State> {
                 Genres.GenresData = sorted;
             })
             .catch(e => {
+                this.setState({loading: false});
                 console.log(e);
             });
     }
 
-    selectAuthor(event: any, id: string | undefined) {
-        this.setState({
-            ...this.state
-        });
-    }
-
-    handleClick = (event: Event | undefined, genre: string) => {
-        event!.preventDefault();
+    handleClick = (genre: string) => {
         this.setState(state => ({ expanded: state.expanded === genre ? '' : genre }));
     }
 
     render() {
-        const { classes} = this.props;
         const { loading, genres, expanded } = this.state;
 
         if (loading) {
-            return <CircularProgress className={classes.progress} />;
+            return <CircularProgress sx={{m: 2}} />;
         }
 
         return (
-            <List component="nav" className={classes.root}>
+            <List component="nav" sx={{width: '100%', maxWidth: 360, bgcolor: 'background.paper'}}>
             {
                 genres.map(genre => {
                     return (
                         <React.Fragment key={genre.id}>
-                        <ListItemLink href={'#/genres/' + genre.id}>
-                            <ListItemText primary={genre.titles.ru} secondary={genre.detailed.ru} />
-                            <IconButton onClick={() => this.handleClick(event, genre.id)}>
-                                {genre.id === expanded ? <ExpandLess /> : <ExpandMore />}
-                            </IconButton>
-                        </ListItemLink>
+                        <ListItem
+                            disablePadding
+                            secondaryAction={
+                                <IconButton
+                                    aria-expanded={genre.id === expanded}
+                                    aria-label={`Поджанры: ${genre.titles.ru}`}
+                                    onClick={() => this.handleClick(genre.id)}
+                                >
+                                    {genre.id === expanded ? <ExpandLess /> : <ExpandMore />}
+                                </IconButton>
+                            }
+                        >
+                            <ListItemButton component={Link} to={'/genres/' + genre.id}>
+                                <ListItemText primary={genre.titles.ru} secondary={genre.detailed.ru} />
+                            </ListItemButton>
+                        </ListItem>
                         <Divider />
                         <Collapse in={genre.id === expanded} timeout="auto" unmountOnExit>
                             <List dense={true}>
                             {
                                 genre.sub_genres.map(subgenre => {
                                     return (
-                                        <ListItemLink href={'#/genres/' + subgenre.id} key={subgenre.id}>
+                                        <ListItemButton component={Link} to={'/genres/' + subgenre.id} key={subgenre.id}>
                                             <ListItemText inset primary={subgenre.titles.ru} />
-                                        </ListItemLink>
+                                        </ListItemButton>
                                     );
                                 })
                             }
@@ -143,8 +135,4 @@ class Genres extends Component<any, State> {
     }
 }
 
-function ListItemLink(props: any): JSX.Element {
-    return <ListItem button component="a" {...props} />;
-}
-
-export default withStyles(styles)(Genres);
+export default Genres;

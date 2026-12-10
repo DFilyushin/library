@@ -20,7 +20,7 @@ chown -R ${webuser}:${webuser} ${library}/
 
 cd ./web/
 
-yarn install
+yarn install --frozen-lockfile --production=false
 yarn build
 
 # copy frontend to web-dir & set access right to webuser

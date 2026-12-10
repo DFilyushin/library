@@ -3,14 +3,18 @@ import React, { Component } from 'react';
 import Endpoints from '../utils/Endpoints';
 import Book from '../models/Book';
 import BookCard from './BookCard';
-import { Container } from '@material-ui/core';
+import { Container } from '@mui/material';
+
+interface Props {
+    id: string;
+}
 
 interface State {
     book?: Book;
 }
 
-class BookPage extends Component<any, State> {
-    constructor(props: any) {
+class BookPage extends Component<Props, State> {
+    constructor(props: Props) {
         super(props);
         this.state = {
             book: undefined
@@ -18,9 +22,7 @@ class BookPage extends Component<any, State> {
     }
 
     componentDidMount() {
-        const id = this.props.history.location.pathname.split('/')[2];
-
-        fetch(Endpoints.getBooksById(id))
+        fetch(Endpoints.getBooksById(this.props.id))
             .then(results => {
                 return results.json();
             })

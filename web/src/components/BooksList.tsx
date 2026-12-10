@@ -1,38 +1,29 @@
 import React, { Component } from 'react';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
-import { Container, Grid } from '@material-ui/core';
+import { Container, Grid } from '@mui/material';
 
-import Endpoints from '../utils/Endpoints';
 import Book from '../models/Book';
 import BookCard from './BookCard';
 
-interface State {
-    loading: boolean;
-    books: Book[];
-    downloadBookId: string;
+interface Props {
+    url: string;
 }
 
-class BooksList extends Component<any, State> {
-    constructor(props: any) {
+interface State {
+    books: Book[];
+}
+
+class BooksList extends Component<Props, State> {
+    constructor(props: Props) {
         super(props);
         this.state = {
-            loading: false,
             books: [],
-            downloadBookId: ''
         };
     }
 
     componentDidMount() {
-        const by = this.props.history.location.pathname.split('/')[1];
-        const id = this.props.history.location.pathname.split('/')[2];
-
-        const url = this.booksUrl(by, id);
-        if (!url) {
-            return;
-        }
-
-        fetch(url)
+        fetch(this.props.url)
             .then(results => {
                 return results.json();
             })
@@ -50,31 +41,22 @@ class BooksList extends Component<any, State> {
             });
     }
 
-    handleDownloadClick(event: any, book: Book) {
-        this.setState({ downloadBookId: book.id });
-    }
-
     render() {
-        const { classes } = this.props;
-        const { books, downloadBookId } = this.state;
+        const { books } = this.state;
 
         if (books.length === 0) {
             return null;
         }
 
         if (books.length === 1) {
-            return <Redirect to={`/books/${books[0].id}`} />;
-        }
-
-        if (downloadBookId) {
-            return <Redirect to={Endpoints.getBooksContent(downloadBookId, 'fb2')} />;
+            return <Navigate to={`/books/${books[0].id}`} replace />;
         }
 
         return (
             <Container maxWidth="lg">
                 <Grid container spacing={4}>
                     {books.map(book => (
-                        <Grid key={book.id} item xs={12} sm={6} md={4}>
+                        <Grid key={book.id} size={{xs: 12, sm: 6, md: 4}}>
                             <BookCard book={book} preview={true} />
                         </Grid>
                     ))}
@@ -110,16 +92,6 @@ class BooksList extends Component<any, State> {
         return 0;
     }
 
-    private booksUrl(by: string, id: string): string | undefined {
-        switch (by.toLowerCase()) {
-            case 'genres':
-                return Endpoints.getGenresBooks(id);
-            case 'authors':
-                return Endpoints.getAuthorsBooks(id);
-            default:
-                return undefined;
-        }
-    }
 }
 
 export default BooksList;

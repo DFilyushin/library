@@ -1,24 +1,31 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
-
-import { CssBaseline } from '@material-ui/core';
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material';
+import { indigo, pink } from '@mui/material/colors';
 
 import App from './components/App/App';
-import * as serviceWorker from './utils/serviceWorker';
 
-const app = (
-    <React.Fragment>
+const theme = createTheme({
+    palette: {
+        primary: {main: indigo[500]},
+        secondary: {main: pink.A400},
+    },
+    breakpoints: {
+        values: {xs: 0, sm: 600, md: 960, lg: 1280, xl: 1920},
+    },
+});
+
+createRoot(document.getElementById('root')!).render(
+    <ThemeProvider theme={theme}>
         <CssBaseline />
         <HashRouter>
             <App />
         </HashRouter>
-    </React.Fragment>
+    </ThemeProvider>
 );
 
-ReactDOM.render(app, document.getElementById('root'));
-
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistration()
+        .then(registration => registration?.unregister())
+        .catch(() => undefined);
+}

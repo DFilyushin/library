@@ -1,15 +1,10 @@
 import React, {Component} from 'react';
-
-import {List, ListItem, ListItemText, Theme, withStyles, Container} from '@material-ui/core';
-import CircularProgress from '@material-ui/core/CircularProgress';
+import {Link} from 'react-router-dom';
+import {CircularProgress, Container, List, ListItemButton, ListItemText} from '@mui/material';
 
 import FindLine from './FindLine';
 import Endpoints from '../utils/Endpoints';
 import Author from '../models/Author';
-
-interface Props {
-    classes: any;
-}
 
 interface State {
     searchText: string;
@@ -17,16 +12,8 @@ interface State {
     loaded: boolean;
 }
 
-const styles = (theme: Theme) => ({
-    root: {
-        paddingTop: theme.spacing(5),
-        width: '100%',
-        backgroundColor: theme.palette.background.paper,
-    },
-});
-
-class Authors extends Component<Props, State> {
-    constructor(props: any) {
+class Authors extends Component<object, State> {
+    constructor(props: object) {
         super(props);
         this.state = {
             searchText: '',
@@ -43,8 +30,8 @@ class Authors extends Component<Props, State> {
         document.removeEventListener('keydown', this.escFunction, false);
     }
 
-    escFunction = (event: any) => {
-        if (event.keyCode === 27) {
+    escFunction = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
             this.setState({
                 searchText: '',
                 authors: []
@@ -52,8 +39,7 @@ class Authors extends Component<Props, State> {
         }
     }
 
-    handleSearchChange = (event: any) => {
-        const searchByAuthor = event.target.value;
+    handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         this.setState({searchText: event.target.value});
     }
 
@@ -74,14 +60,13 @@ class Authors extends Component<Props, State> {
             });
     }
 
-    handleSearchAuthor = (event: any) => {
+    handleSearchAuthor = () => {
         if (this.state.searchText) {
             this.findAuthors(this.state.searchText);
         }
     }
 
     render() {
-        const {classes} = this.props;
         const {searchText, authors, loaded} = this.state;
         return (
             <React.Fragment>
@@ -92,13 +77,13 @@ class Authors extends Component<Props, State> {
                     onChangeField={this.handleSearchChange}
                 />
                 {authors.length > 0 &&
-                <List className={classes.root}>
+                <List sx={{pt: 5, width: '100%', bgcolor: 'background.paper'}}>
                     {
                         authors.map((author) => {
                             return (
-                                <ListItemLink href={'/#/authors/' + author.id} key={author.id}>
+                                <ListItemButton component={Link} to={'/authors/' + author.id} key={author.id}>
                                     <ListItemText>{author.last_name} {author.first_name} {author.middle_name}</ListItemText>
-                                </ListItemLink>
+                                </ListItemButton>
                             );
                         })
                     }
@@ -114,8 +99,4 @@ class Authors extends Component<Props, State> {
     }
 }
 
-function ListItemLink(props: any): JSX.Element {
-    return <ListItem button component="a" {...props} />;
-}
-
-export default withStyles(styles)(Authors);
+export default Authors;

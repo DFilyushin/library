@@ -1,7 +1,6 @@
 import React, {Component} from 'react';
 
-import {Container, Grid, Theme, withStyles} from '@material-ui/core';
-import CircularProgress from '@material-ui/core/CircularProgress';
+import {CircularProgress, Container, Grid} from '@mui/material';
 
 import Book from '../models/Book';
 import Endpoints from '../utils/Endpoints';
@@ -14,13 +13,8 @@ interface State {
     loaded: boolean;
 }
 
-const styles = (theme: Theme) => ({
-    root: {
-    },
-});
-
-class Books extends Component<any, State> {
-    constructor(props: any) {
+class Books extends Component<object, State> {
+    constructor(props: object) {
         super(props);
         this.state = {
             searchText: '',
@@ -37,8 +31,8 @@ class Books extends Component<any, State> {
         document.removeEventListener('keydown', this.escFunction, false);
     }
 
-    escFunction = (event: any) => {
-        if (event.keyCode === 27) {
+    escFunction = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
             this.setState({
                 searchText: '',
                 books: []
@@ -64,27 +58,17 @@ class Books extends Component<any, State> {
             });
     }
 
-    handleSearchBook = (event: any) => {
+    handleSearchBook = () => {
         if (this.state.searchText) {
             this.searchBook(this.state.searchText);
         }
     }
 
-    handleKeyDown = (event: any) => {
-        if (event.key === 'Enter') {
-            if (this.state.searchText) {
-                this.searchBook(this.state.searchText);
-            }
-        }
-    }
-
-    handleSearchChange = (event: any) => {
-        const searchByBook = event.target.value;
+    handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         this.setState({searchText: event.target.value});
     }
 
     render() {
-        const {classes} = this.props;
         const {searchText, books, loaded} = this.state;
         return (
             <React.Fragment>
@@ -98,7 +82,7 @@ class Books extends Component<any, State> {
                 <Container maxWidth="lg">
                     <Grid container spacing={4}>
                         {books.map(book => (
-                            <Grid key={book.id} item xs={12} sm={6} md={4}>
+                            <Grid key={book.id} size={{xs: 12, sm: 6, md: 4}}>
                                 <BookCard book={book} preview={true}/>
                             </Grid>
                         ))}
@@ -115,4 +99,4 @@ class Books extends Component<any, State> {
     }
 }
 
-export default withStyles(styles)(Books);
+export default Books;
