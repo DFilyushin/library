@@ -1,7 +1,7 @@
 import json
 from flask import Blueprint, abort, current_app as app
-from app_utils import row2dict
-from app_const import CACHE_FOUR_WEEK
+from helpers.app_utils import row2dict
+from core.app_const import CACHE_FOUR_WEEK
 
 genres_api = Blueprint('genres', __name__, url_prefix='/api/v1/genres')
 

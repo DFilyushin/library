@@ -1,11 +1,10 @@
 import json
 from flask import request
-from flask import jsonify
 from flask import abort
 from flask import Blueprint
 from flask import current_app as app
-from app_utils import row2dict
-from storage.author import AuthorNotFound
+from helpers.app_utils import row2dict
+from dao.interfaces.author import AuthorNotFound
 
 
 authors_api = Blueprint('authors', __name__, url_prefix='/api/v1/authors')
@@ -52,7 +51,6 @@ def get_author_by_id(authorid):
         mimetype='application/json'
     )
     return response
-
 
 
 @authors_api.route('/start_with/<start_text_fullname>')

@@ -1,3 +1,4 @@
+from typing import Tuple, Any
 from zipfile import ZipFile, ZIP_DEFLATED
 import os
 import re
@@ -7,10 +8,11 @@ from io import BytesIO
 import base64
 
 
-class BookStore(object):
+class BookStore:
     """
     Class for extract book information from archive file
     """
+
     def __init__(self, library_path: str, tmp: str, size):
         self.zip = dict()
         self.tmp_path = tmp
@@ -27,9 +29,10 @@ class BookStore(object):
             r'<binary\s+content-type=\"([^\"]+)\"\s+id=\"{}\"[^>]*>([.\s\S]*)</binary>',
             r'<binary\s+id=\"{}\"\s+content-type=\"([^\"]+)\">([^\"]*)</binary>'
         ]
-        self.fb2_info_keys = ['coverType', 'cover', 'year', 'city', 'isbn', 'annotation', 'publisher', 'name', 'publisher']
+        self.fb2_info_keys = ['coverType', 'cover', 'year', 'city', 'isbn', 'annotation', 'publisher', 'name',
+                              'publisher']
 
-    def check_item_exist(self, zip_file: str, item: str)->bool:
+    def check_item_exist(self, zip_file: str, item: str) -> bool:
         """
         Check out file in archive
         :param zip_file:
@@ -44,23 +47,25 @@ class BookStore(object):
             self.zip[zip_file] = zip_obj
         return item in zip_obj.namelist()
 
-    def _resize_image(self, image: bytes)->bytes:
+    def _resize_image(self, image: bytes) -> Tuple[bytes, Any, Any]:
         imgByteArr = BytesIO()
         obj_file = BytesIO(image)
         dt = Image.open(obj_file)
         dt.thumbnail(self.size, Image.ANTIALIAS)
         dt.save(imgByteArr, format='PNG')
-        return (imgByteArr.getvalue(), dt.height, dt.width)
+        return imgByteArr.getvalue(), dt.height, dt.width
 
-    def get_zip_by_bookid(self, bookid: str)->str:
+    def get_zip_by_bookid(self, bookid: str) -> str:
         """
         Find archive file by name of book file
         :param bookid:
         :return: Name of archive
         """
         book_num = int(bookid)
-        gen_zip = (archive for archive in os.listdir(self.books_path) if archive.endswith('.zip') and 'lost' not in archive)
-        gen_lost = (archive for archive in os.listdir(self.books_path) if archive.endswith('.zip') and 'lost' in archive)
+        gen_zip = (archive for archive in os.listdir(self.books_path) if
+                   archive.endswith('.zip') and 'lost' not in archive)
+        gen_lost = (archive for archive in os.listdir(self.books_path) if
+                    archive.endswith('.zip') and 'lost' in archive)
         gens = [gen_zip, gen_lost]
         for gen in gens:
             for item in gen:
@@ -71,10 +76,10 @@ class BookStore(object):
                 start_num = int(start)
                 end_num = int(end)
                 if (book_num >= start_num) and (book_num <= end_num):
-                    if self.check_item_exist(item, str(bookid)+'.fb2'):
+                    if self.check_item_exist(item, str(bookid) + '.fb2'):
                         return item
 
-    def get_book_info(self, bookid: str)->dict:
+    def get_book_info(self, bookid: str) -> dict:
         """
         Extract fb_info for book
         :param bookid: id of file in archive
@@ -125,7 +130,7 @@ class BookStore(object):
                     fb_info[item['name']] = str(find_value[0]).strip()
         return fb_info
 
-    def _extract_book_to_memory(self, bookid: str)->bytes:
+    def _extract_book_to_memory(self, bookid: str) -> bytes:
         """
         Extract archive book by bookid to array of bytes
         :param bookid: id of file in archive
@@ -158,7 +163,7 @@ class BookStore(object):
             zip_obj.close()
         return tmp_path
 
-    def extract_book(self, bookid: str, zipped: bool = False)->str:
+    def extract_book(self, bookid: str, zipped: bool = False) -> str:
         """
         Extract book from zip archive and save to tmp-path
         :param bookid: Code of book

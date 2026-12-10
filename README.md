@@ -8,15 +8,23 @@ The lib.rus.ec is a free library distributed by zip-archives on the torrents. Th
 This code processes all zip-files and extracts coverpages and additional information. Extracted info get stored into the mongo database for fast access.
 Back-end code will work as a REST service and can be accessed by bots, web applications, and other services.
 
+
+# Librusec library #
+
+Librusec library store fb2 library in zip archive.
+
+All zip file indexed in index inpx-file with structure:
+AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;LANG;LIBRATE;KEYWORDS;
+
 # Requirements #
 
 * MongoDB
 
 * Redis
 
-* Python 3.5-3.7 supported.
+* Python 3.6.1 or later. Use Python 3.8 for the pinned dependencies.
 
-* Flask 1.11-2.2 suppported.
+* Flask 1.1.2 and FastAPI 0.63.0.
 
 * NodeJs 10 supported.
 
@@ -35,6 +43,13 @@ Back-end code will work as a REST service and can be accessed by bots, web appli
 5. install nginx with ./deploy/library.nginx
 
 6. setup Systemd with ./deploy/library.service
+
+For local development, run Flask with `python run.py` or FastAPI with
+`python main.py` on port 8080. Both use the settings selected by `FLASK_ENV`
+(`dev` by default). FastAPI serves the migrated author routes and passes the
+other routes to the Flask application. Its author routes accept
+`MONGO_HOST`, `MONGO_PORT`, `MONGO_DB`, `MONGO_USER` and `MONGO_PASS`
+overrides through the environment or a root `.env` file.
 
 # Install front-end
 
